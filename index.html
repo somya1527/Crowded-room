@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crowded Room</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    overflow: hidden;
+    background: #f4f4f4;
+    font-family: 'Poppins', sans-serif;
+}
+
+.crowd {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    transition: filter 1s ease;
+}
+
+.person {
+    position: absolute;
+    width: 28px;
+    height: 45px;
+    background: #c9c9c9;
+    border-radius: 12px 12px 8px 8px;
+    transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+.person::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: inherit;
+    border-radius: 50%;
+    top: -14px;
+    left: 5px;
+}
+
+.pink {
+    background: #e88ca3;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.center-pink {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 40px;
+    height: 65px;
+    background: #e88ca3;
+    border-radius: 16px 16px 10px 10px;
+    transition: transform 1s ease;
+}
+
+.center-pink::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: inherit;
+    border-radius: 50%;
+    top: -18px;
+    left: 7px;
+}
+
+.message {
+    position: absolute;
+    width: 80%;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 15%;
+    text-align: center;
+    font-weight: 300;
+    font-size: 1.4rem;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+</style>
+</head>
+<body>
+
+<div class="crowd" id="crowd"></div>
+<div class="center-pink" id="centerPink"></div>
+<div class="message" id="message"></div>
+
+<script>
+const crowd = document.getElementById("crowd");
+const message = document.getElementById("message");
+const centerPink = document.getElementById("centerPink");
+
+const total = 350;
+const pinkIndex = Math.floor(Math.random() * total);
+
+const lines = [
+"In a room full of people, I'd always choose you.",
+"The room might seem full, but it’s empty for me without you.",
+"Nothing stands out, except you.",
+"Nothing feels alive, except you.",
+"I can't stop myself from staring at your pretty face.",
+"You don’t just enter a room.",
+"You change it.",
+"You steal the focus.",
+"You brighten my mood.",
+"And you never even try.",
+"In a world full of faces…",
+"Yours is the one I look for.",
+"In every crowd…",
+"My eyes search for you first.",
+"Happens apne aap.",
+"It’s instinct.",
+"I LOVE YOU BHAI!!.",
+"Always have.",
+"Every single time.",
+"If there were a thousand people here…",
+"I’d still notice you.",
+"If there were a million…",
+"I’d still walk toward you.",
+"You’re not just different than everyone else.",
+"You’re my necessity.",
+"You’re not just someone I love.",
+"You’re someone I choose.",
+"Over and over again.",
+"In every lifetime.",
+"In every crowded room.",
+"It’s you.",
+"It has always been you."
+];
+
+for (let i = 0; i < total; i++) {
+    const person = document.createElement("div");
+    person.classList.add("person");
+
+    person.style.left = Math.random() * 100 + "vw";
+    person.style.top = Math.random() * 100 + "vh";
+
+    const scale = 0.8 + Math.random() * 0.6;
+    person.style.transform = `scale(${scale})`;
+
+    if (i === pinkIndex) {
+        person.classList.add("pink");
+
+        person.addEventListener("click", () => {
+
+            person.style.opacity = "0";
+            crowd.style.filter = "grayscale(1) brightness(0.9)";
+            centerPink.style.transform = "translate(-50%, -50%) scale(1)";
+
+            let index = 0;
+
+            function showNextLine() {
+                if (index >= lines.length) return;
+
+                message.style.opacity = "0";
+
+                setTimeout(() => {
+                    message.innerText = lines[index];
+                    message.style.opacity = "1";
+                    index++;
+                }, 500);
+
+                setTimeout(showNextLine, 2500);
+            }
+
+            setTimeout(showNextLine, 1000);
+        });
+    }
+
+    crowd.appendChild(person);
+}
+</script>
+
+</body>
+</html>
